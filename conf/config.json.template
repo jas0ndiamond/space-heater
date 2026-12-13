@@ -1,0 +1,11 @@
+{
+	"hostname": "myhost.lan",
+	"host_mac": "aa:bb:cc:dd:ee:ff",
+	"startup_timeout": 180,
+	"wake_delay": 60,
+	"ping_interval": 10,
+	"ping_timeout": 5,
+	"ssh_port": 22,
+	"hold_file": "wake.hold",
+	"log_dir": "log"
+}

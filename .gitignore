@@ -1,0 +1,13 @@
+# Site-specific controller configs (hostnames, MACs): everything in conf/ except templates
+conf/*
+!conf/*.template
+!conf/fah/
+conf/fah/*
+!conf/fah/*.template
+config.json
+deploy/conf/space-heater.conf
+deploy/conf/config.xml
+log/
+space-heater.tar.gz
+wake.hold
+deploy/fah.hold

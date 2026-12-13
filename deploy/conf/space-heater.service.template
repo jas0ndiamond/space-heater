@@ -1,0 +1,17 @@
+[Unit]
+Description=space-heater: start Folding@home at boot, power off after a time window
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStartPre=@DEPLOY_DIR@/run.sh --check
+ExecStart=@DEPLOY_DIR@/run.sh
+# Never restart: a finished run powers the host off; a failed one needs a human.
+Restart=no
+# `systemctl stop` cancels the pending shutdown (and stops FAHClient with it).
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

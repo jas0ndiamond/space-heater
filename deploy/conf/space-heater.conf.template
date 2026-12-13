@@ -1,0 +1,63 @@
+# space-heater remote-host configuration.
+# Copy to space-heater.conf (same directory) and edit. `sudo ./install.sh` verifies ownership (it never changes it) and sets modes.
+# Shell syntax (KEY=value, quote values with spaces). Relative paths resolve
+# against the install directory (the parent of scripts/ and conf/). See
+# docs/CONFIG.md for every key.
+
+# --- Required -----------------------------------------------------------
+
+# FAHClient runs as the owner of install.sh (not configurable; never root).
+
+# FAH config.xml. FAHClient's --chdir defaults to the install directory.
+FAH_CONFIG="conf/config.xml"
+
+# Seconds from startup until the shutdown check (1..604800).
+RUN_SECONDS=7200
+
+# --- Optional (defaults shown) --------------------------------------------
+
+# Extra options appended to the FAHClient command line, whitespace separated
+# (no quoting). Do not put --config here; use FAH_CONFIG.
+FAH_ARGS="--gpu=true"
+
+# Seconds to wait after start before touching hardware (nvidia-settings can hang if early).
+#STARTUP_DELAY=20
+
+# When to tell FAH to finish: "start" (immediately; current behavior) or "end" (after RUN_SECONDS).
+#SEND_FINISH_AT="start"
+
+# Seconds to wait after the window for the folding core to exit before powering off (0 = don't wait).
+#FINISH_GRACE=0
+
+# After the window (and FINISH_GRACE), pause FAH and wait up to this many seconds for the
+# folding core to exit before powering off, so it is not killed mid-step. 0 = don't pause.
+# Bounded: power-off follows regardless. startup.sh unpauses on the next boot.
+PAUSE_GRACE=60
+
+# Shutdown is cancelled while this file exists. Relative to the install directory.
+#HOLD_FILE="fah.hold"
+
+# 1 = also cancel shutdown while a non-root SSH session / screen or tmux server exists; 0 = ignore.
+#CHECK_SSH_HOLD=1
+#CHECK_SCREEN_HOLD=1
+
+# Command run to power the host off after the window (whitespace-split, not
+# passed through a shell). Tests point this at a stub; never at a real poweroff.
+#POWEROFF_CMD="systemctl poweroff"
+
+# --- Setup hooks (cpu_setup.sh and a no-op gpu_setup.sh are shipped) ---------
+# Executables run as root, with no arguments, after STARTUP_DELAY and before FAH
+# starts, CPU hook first. A non-zero exit aborts startup. Relative paths resolve
+# against the install directory.
+
+# CPU hook: governor selection and other CPU tuning (see docs/CPU_SETUP.md).
+# The shipped cpu_setup.sh sets the "performance" governor. Comment this out to leave
+# the governor alone, or point it at your own script.
+CPU_SETUP_SCRIPT="scripts/cpu_setup.sh"
+
+# GPU hook: fan speed, power/performance profile (see docs/GPU_SETUP.md).
+# Executable run as root before FAH starts, no arguments. Use it to set GPU fan
+# speed, power/performance profile, etc. A non-zero exit aborts startup.
+# The shipped gpu_setup.sh does nothing until you edit it (it documents nvidia-settings
+# examples). Comment this out to skip the GPU hook, or point it at your own script.
+GPU_SETUP_SCRIPT="scripts/gpu_setup.sh"

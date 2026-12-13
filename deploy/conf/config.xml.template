@@ -1,0 +1,47 @@
+<!--
+  FAHClient (v7) config for GPU-only folding on every GPU. Copy to config.xml, edit,
+  and point FAH_CONFIG in space-heater.conf at it (a relative path resolves against
+  the install directory, e.g. conf/config.xml). See docs/FAH_CONFIG.md.
+
+  Candidate layout assembled from forum reports; not verified against FAH
+  documentation. Check the FAHClient log after the first start: you should see one
+  "Enabled folding slot NN: READY gpu:..." line per GPU and no "cpu:" slot.
+  FAHClient may rewrite this file and drop these comments.
+
+  config.xml can hold your passkey. install.sh sets config.xml to mode 600 (owner
+  only) and this template is 600 too, so a copy made with cp keeps that mode. A copy
+  here is gitignored.
+-->
+<config>
+  <!-- Identity. Leave these out to fold anonymously on no team. -->
+
+  <!-- Your FAH user name. -->
+  <!-- <user v='YourName'/> -->
+
+  <!-- Team number (0 = no team). -->
+  <!-- <team v='0'/> -->
+
+  <!-- Passkey: 32 hex characters, tied to your user name. Optional, but needed for
+       the quick-return bonus on points. Treat it as a secret. -->
+  <!-- <passkey v='00000000000000000000000000000000'/> -->
+
+  <!-- Client power setting: light, medium or full. FAH's "how hard to fold" knob; what
+       it changes for a GPU slot is unverified. Not the GPU hardware power profile
+       (that is gpu_setup.sh). -->
+  <power v='full'/>
+
+  <!-- Slots -->
+
+  <!-- Auto-configure one GPU slot per detected GPU. Integrated GPUs count; if a slot
+       lands on the wrong device, set opencl-index or cuda-index inside its slot. -->
+  <gpu v='true'/>
+
+  <!-- Do not create a CPU slot. Reported as a fix but unconfirmed; if the log still
+       shows a "cpu:" slot, remove the slot or use pause-on-start on it. -->
+  <cpu v='false'/>
+
+  <!-- Alternatively list the slots yourself, one per GPU, and no CPU slot:
+  <slot id='0' type='GPU'/>
+  <slot id='1' type='GPU'/>
+  -->
+</config>
