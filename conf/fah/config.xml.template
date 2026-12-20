@@ -17,10 +17,11 @@
 <config>
   <!-- Identity. Replace the placeholders; dist.sh refuses a file that still has YOUR_. -->
 
-  <!-- Your FAH user name. -->
+  <!-- Your FAH user name, or a bananominer.com ID if you want Banano payouts
+       (see docs/FAH_CONFIG.md, "Choosing where credit goes"). -->
   <user v='YOUR_USERNAME'/>
 
-  <!-- Team number (0 = no team). -->
+  <!-- Team number (0 = no team; 234980 for Banano payouts). -->
   <team v='0'/>
 
   <!-- Passkey: 32 hex characters, tied to your user name; needed for the quick-return
